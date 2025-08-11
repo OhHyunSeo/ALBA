@@ -1,0 +1,58 @@
+# Cursor Rules: Albamon Reimagined
+
+## Project Context
+- 목적: 알바몬 검색 결과 페이지의 기능을 모바일 앱(Flutter)으로 재구현
+- 우선순위: 기능 동등성(MVP) → 사용성 → 성능 → 선택적 고급 기능(AI 보강)
+- 기술: Flutter, Dart, Riverpod
+
+## Non-Goals (이번 과제 범위 아님)
+- 복잡한 서버/DB 인프라 구축
+- 대규모 ML 파이프라인 운영(XGBoost/SHAP 등은 별도 브랜치에서 실험)
+
+## Architecture & State
+- Riverpod 사용. 전역 mutable singleton 금지
+- 데이터 계층: Repository → Service(옵션) → Provider → Widget
+- 비동기: `FutureProvider`/`StreamProvider` 우선, 예외는 Provider에서 처리 후 UI에는 명확한 상태 전달
+
+## UI/UX
+- MVP 기준: 검색 입력, 필터, 정렬, 무한 스크롤, 공고 카드(제목/기업/지역/급여/배지/스크랩/즉시지원), 빈/오류 상태
+- 디자인은 Albamon 모바일 웹의 정보구조를 우선 반영. Glassmorphism은 과도하지 않게 보조적으로 적용
+
+## Code Style
+- 함수/클래스는 명사 vs 동사 구분. 축약어 지양, 의미 있는 이름 사용
+- 가드 클로즈 활용, 깊은 중첩 회피
+- 공개 API/Provider는 타입 명시. 불필요한 any/강제 캐스팅 금지
+- 복잡 로직에만 간결한 주석 추가(왜를 설명)
+- 긴 라인은 개행, 관련 없는 코드 포맷 수정 금지
+
+## Testing & QA (요약)
+- 기본 수용 기준:
+  - 검색/필터/정렬 상태 반영
+  - 무한 스크롤 정상 동작
+  - 공고 카드 정보 정확성
+  - 스크랩/즉시지원 상태 반영
+  - 빈/오류 상태 UX 제공 및 재시도 가능
+
+## Data Strategy
+- 디폴트: 앱 내 Mock JSON으로 시작, 네트워크 의존 최소화
+- 필요 시 간단한 임시 API로 대체. 민감 데이터/스크래핑 금지
+
+## AI Collaboration
+- 주요 결정/프롬프트/결과는 `docs/ai_logs/`에 보관
+- 구현 전: 요구사항 정리 → 프롬프트 → 스켈레톤 코드 생성 → 수용 기준 체크
+
+## File/Folder Conventions (예시)
+- lib/
+  - config/: 환경 스위치, 상수
+  - data/: dto, mock, repository
+  - features/search/: page, widgets, providers
+  - shared/: theme, widgets, utils
+
+## Commit Messages
+- 타입: feat, fix, refactor, docs, chore, test
+- 예: feat(search): add infinite scroll with debounce
+
+## Links
+- 개요/평가: README.md
+- 기술 세부: TECHNICAL_DETAILS.md
+- 체크리스트: CHECKLISTS.md

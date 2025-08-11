@@ -24,10 +24,13 @@
 - 가이드 준수: 현재 단계는 "분석/설계" 중심. 세부 기능 동작의 완벽성은 우선순위 낮음
 
 ## 4) 다음 단계(Next)
-- 와이어프레임: 추천/필터/정렬/리스트/빈상태 구성
-- 데이터 모델 설계: JobPosting, Filters(맞춤조건/등록일/정렬), Pagination
-- Provider 설계: `searchQueryProvider`, `customFiltersProvider`, `postedDateFilterProvider`, `sortOptionProvider`, `paginationProvider`
-- UI 스켈레톤: 탭바 레이아웃 + 검색결과 화면 기본 위젯 트리
+- 와이어프레임: 추천/필터/정렬/리스트/빈상태 구성 확정
+- 데이터 모델 확정: JobPosting, Filters(맞춤조건/등록일/정렬), Pagination
+- Provider 스켈레톤 구현: `searchQueryProvider`, `customFiltersProvider`, `postedDateFilterProvider`, `sortOptionProvider`, `paginationProvider`, `jobListProvider`
+- Mock 데이터: `assets/mock/jobs.json` 추가 및 `pubspec.yaml` 반영 → `jobListProvider`에 바인딩
+- UI: 등록일/정렬 드롭다운(모달/바텀시트) 연결, 맞춤조건 설정 화면 라우트(`/filters`) 생성
+- 페이지네이션: `ScrollController` + debounce 로드, 상태 변경 시 페이지 리셋 규칙 적용
+- 네비게이션: 특정 화면에서 하단 탭 숨김 처리, 라우트(`/search`, `/filters`, `/sort`, `/post/:id`) 연결
 
 ## 5) 남은 이슈(Open Questions)
 - 정렬/필터의 실제 조합 규칙(우선순위/동시 적용) 정의 필요
@@ -35,7 +38,8 @@
 - 스크랩/즉시지원 버튼의 상태 관리 범위(MVP에서 단순 토글로 처리?)
 
 ## 6) 오늘의 변경 로그(Changelog)
- - 2025-08-09 21:46 KST: 화면 구조 정정(헤더 구성, 검색 그룹화, 본문 상단 바 좌/우 내용) 및 문서 반영
+ - 2025-08-09 21:46 KST : 화면 구조 정정(헤더 구성, 검색 그룹화, 본문 상단 바 좌/우 내용) 및 문서 반영
+ - 2025-08-11 23:55 KST : Flutter 프로젝트 초기화, Riverpod 추가, 폴더 구조 생성, `main.dart`를 `ProviderScope`로 감싸고 홈을 `SearchResultPage`로 지정, 검색결과 화면 스켈레톤(UI) 구현, 분석기 경고 정리, iOS 실행 시도(백그라운드)
 - 문서 분리: `README.md`(개요), `TECHNICAL_DETAILS.md`(기술), `CHECKLISTS.md`(체크리스트)
 - 규칙 추가: `.cursor/rules/instructions.mdc`
 - 분석 보정: 추천/맞춤조건/등록일 필터/정렬/하단 탭바 내용 정정
